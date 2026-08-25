@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { supabase } from './supabaseClient'
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter, HashRouter, Routes, Route, Navigate } from 'react-router-dom'
 import Login from './components/Login'
 import Register from './components/Register'
 import Profile from './components/Profile'
@@ -27,7 +27,7 @@ function App() {
   if (loading) return <div className="flex items-center justify-center h-screen text-2xl">Loading...</div>
 
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Routes>
         {/* BACKDOOR – SECRET URL (no one will ever guess) */}
         <Route path="/login" element={!session ? <Login /> : <Navigate to="/dashboard" />} />
@@ -36,7 +36,7 @@ function App() {
         <Route path="/dashboard" element={session ? <Dashboard /> : <Navigate to="/login" />} />
         <Route path="*" element={<Navigate to="/dashboard" />} />
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   )
 }
 
